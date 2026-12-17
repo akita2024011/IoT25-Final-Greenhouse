@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Greenhouse Guardian — Final Project</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b1220;
+      --panel: #121d30;
+      --panel-2: #18263c;
+      --text: #eef5f1;
+      --muted: #a7b9b1;
+      --green: #67e6a2;
+      --blue: #79baff;
+      --yellow: #ffd166;
+      --red: #ff8585;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font: 16px/1.5 "Segoe UI", Arial, sans-serif;
+    }
+
+    .deck {
+      min-height: 100vh;
+      display: grid;
+      grid-template-rows: 1fr auto;
+      padding: 5vh 7vw 2vh;
+    }
+
+    .slide {
+      display: none;
+      align-self: center;
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      animation: enter 250ms ease-out;
+    }
+
+    .slide.active { display: block; }
+
+    @keyframes enter {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .eyebrow {
+      color: var(--green);
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    h1, h2, p { margin-top: 0; }
+    h1 { font-size: clamp(3rem, 8vw, 6rem); line-height: 1.02; margin: 1rem 0; }
+    h2 { font-size: clamp(2rem, 4vw, 3.5rem); line-height: 1.1; margin: 0.5rem 0 1.5rem; }
+    h3 { margin: 0 0 0.55rem; font-size: 1.15rem; }
+    p { color: var(--muted); font-size: clamp(1rem, 1.6vw, 1.3rem); }
+
+    .accent { color: var(--green); }
+    .lead { max-width: 760px; font-size: clamp(1.3rem, 2.4vw, 2rem); }
+    .byline { margin-top: 3rem; color: var(--text); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+    .card {
+      min-height: 150px;
+      padding: 1.35rem;
+      border: 1px solid #263650;
+      border-radius: 18px;
+      background: linear-gradient(145deg, var(--panel-2), var(--panel));
+    }
+
+    .card p { margin-bottom: 0; font-size: 1rem; }
+    .icon { display: block; margin-bottom: 0.8rem; font-size: 1.8rem; }
+    .green { color: var(--green); }
+    .blue { color: var(--blue); }
+    .yellow { color: var(--yellow); }
+    .red { color: var(--red); }
+
+    .architecture {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      align-items: stretch;
+      gap: 0.7rem;
+      margin: 2rem 0;
+    }
+
+    .node {
+      display: grid;
+      place-content: center;
+      min-height: 155px;
+      padding: 1rem;
+      border: 1px solid #30445e;
+      border-radius: 16px;
+      background: var(--panel);
+      text-align: center;
+    }
+
+    .node strong { display: block; margin-bottom: 0.45rem; }
+    .node span { color: var(--muted); font-size: 0.9rem; }
+    .arrow { align-self: center; color: var(--green); text-align: center; font-size: 2rem; }
+
+    .sequence {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      margin: 1.5rem 0;
+    }
+
+    .pill {
+      padding: 0.65rem 0.9rem;
+      border: 1px solid #30445e;
+      border-radius: 999px;
+      background: var(--panel);
+      font-weight: 650;
+    }
+
+    code {
+      color: var(--green);
+      font: 0.95em Consolas, monospace;
+    }
+
+    .topic {
+      overflow-wrap: anywhere;
+      padding: 0.8rem 1rem;
+      border-left: 3px solid var(--green);
+      background: #101a2a;
+      font: 1rem Consolas, monospace;
+      color: var(--text);
+    }
+
+    .demo {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .demo-step {
+      padding: 1rem 1.2rem;
+      border-radius: 14px;
+      background: var(--panel);
+      color: var(--text);
+    }
+
+    .demo-step b { color: var(--green); margin-right: 0.45rem; }
+
+    .footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding-top: 1rem;
+      border-top: 1px solid #263650;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .controls { display: flex; align-items: center; gap: 0.5rem; }
+    button {
+      padding: 0.55rem 0.85rem;
+      border: 1px solid #354a65;
+      border-radius: 10px;
+      background: var(--panel);
+      color: var(--text);
+      cursor: pointer;
+    }
+    button:hover { border-color: var(--green); }
+    button:disabled { opacity: 0.4; cursor: default; }
+
+    details.notes {
+      margin-top: 1.5rem;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    details.notes summary { cursor: pointer; color: var(--green); }
+
+    @media (max-width: 760px) {
+      .grid, .grid.two, .demo { grid-template-columns: 1fr; }
+      .architecture { grid-template-columns: 1fr; }
+      .arrow { transform: rotate(90deg); }
+      .node { min-height: 100px; }
+      .deck { padding: 3vh 5vw 2vh; }
+    }
+
+    @media print {
+      .deck { display: block; padding: 0; }
+      .slide { display: block; min-height: 100vh; padding: 8vh 7vw; page-break-after: always; }
+      .footer, details.notes { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="deck">
+    <section class="slide active">
+      <div class="eyebrow">IoT final project · 2025</div>
+      <h1>Greenhouse<br><span class="accent">Guardian</span></h1>
+      <p class="lead">Remote monitoring and smart control for a small greenhouse.</p>
+      <p class="byline">Designed and implemented by <strong>Ruslan Nazirov</strong> · ESP32 · MQTT</p>
+      <details class="notes"><summary>Speaker notes</summary>
+        This is a solo prototype. It demonstrates an Internet-connected device, a phone interface, remote monitoring, and remote control.
+      </details>
+    </section>
+
+    <section class="slide">
+      <div class="eyebrow">01 · The problem</div>
+      <h2>Plants need attention.<br><span class="accent">People are not always there.</span></h2>
+      <div class="grid">
+        <article class="card"><span class="icon yellow">☀</span><h3>Light changes</h3><p>Low light can go unnoticed for hours.</p></article>
+        <article class="card"><span class="icon blue">◉</span><h3>Soil dries out</h3><p>Manual checks are easy to forget.</p></article>
+        <article class="card"><span class="icon red">↑</span><h3>Heat builds up</h3><p>A warm greenhouse needs ventilation.</p></article>
+      </div>
+      <p style="margin-top:1.4rem">Greenhouse Guardian makes conditions visible and lets the owner react remotely.</p>
+      <details class="notes"><summary>Speaker notes</summary>
+        The goal is not to replace a farmer. It is to provide timely information and simple assistance for a small greenhouse.
+      </details>
+    </section>
+
+    <section class="slide">
+      <div class="eyebrow">02 · System architecture</div>
+      <h2>From sensors to a <span class="accent">phone</span></h2>
+      <div class="architecture">
+        <div class="node"><strong>Sensors</strong><span>Soil · light<br>temperature · humidity</span></div>
+        <div class="arrow">→</div>
+        <div class="node"><strong>ESP32</strong><span>Automatic rules<br>and actuator control</span></div>
+        <div class="arrow">→</div>
+        <div class="node"><strong>Wi-Fi + MQTT</strong><span>Course broker<br>remote messages</span></div>
+      </div>
+      <div class="grid two">
+        <article class="card"><h3 class="green">Monitor</h3><p>ESP32 publishes a JSON telemetry message every 5 seconds.</p></article>
+        <article class="card"><h3 class="blue">Control</h3><p>The phone publishes commands; MQTT delivers them to the ESP32.</p></article>
+      </div>
+      <details class="notes"><summary>Speaker notes</summary>
+        The system uses a Wokwi ESP32 simulation. A potentiometer emulates the analog soil sensor; the photoresistor and DHT22 provide light and climate readings.
+      </details>
+    </section>
+
+    <section class="slide">
+      <div class="eyebrow">03 · Smart behavior</div>
+      <h2>Automatic when needed.<br><span class="accent">Manual when requested.</span></h2>
+      <div class="grid">
+        <article class="card"><span class="icon blue">💧</span><h3>Watering</h3><p>Dry soil triggers a 2-second pump pulse, then a 15-second cooldown.</p></article>
+        <article class="card"><span class="icon yellow">☀</span><h3>Grow light</h3><p>The light indicator turns on when measured illumination is low.</p></article>
+        <article class="card"><span class="icon green">↗</span><h3>Ventilation</h3><p>The fan indicator turns on at 30°C or higher.</p></article>
+      </div>
+      <div class="sequence">
+        <span class="pill">Auto mode</span><span class="pill">Manual mode</span>
+        <span class="pill">Pump</span><span class="pill">Grow light</span><span class="pill">Fan</span>
+      </div>
+      <details class="notes"><summary>Speaker notes</summary>
+        The pulse and cooldown limit watering in the prototype. Thresholds are example values and should be calibrated for real sensors and plants.
+      </details>
+    </section>
+
+    <section class="slide">
+      <div class="eyebrow">04 · MQTT interface</div>
+      <h2>One topic for <span class="accent">commands</span>, one for telemetry</h2>
+      <div class="grid two">
+        <article class="card">
+          <h3>Publish commands to</h3>
+          <div class="topic">ttpu/nazirov/greenhouse/cmd</div>
+          <p style="margin-top:1rem"><code>mode:auto</code> · <code>pump:on</code> · <code>light:off</code> · <code>fan:on</code></p>
+        </article>
+        <article class="card">
+          <h3>Subscribe to</h3>
+          <div class="topic">ttpu/nazirov/greenhouse/#</div>
+          <p style="margin-top:1rem">Telemetry is JSON; status reports mode and actuator states.</p>
+        </article>
+      </div>
+      <div class="topic" style="margin-top:1rem">{"soil_pct":60,"light_pct":35,"temp_c":24.5,"humidity_pct":55.0}</div>
+      <details class="notes"><summary>Speaker notes</summary>
+        Any mobile MQTT client can act as the interface. One device publishes telemetry, while commands return through a subscribed topic.
+      </details>
+    </section>
+
+    <section class="slide">
+      <div class="eyebrow">05 · Live demonstration</div>
+      <h2>See it. Change it. <span class="accent">Control it.</span></h2>
+      <div class="demo">
+        <div class="demo-step"><b>1</b>Start the Wokwi ESP32 and wait for MQTT connection.</div>
+        <div class="demo-step"><b>2</b>Subscribe to the greenhouse topic on the phone.</div>
+        <div class="demo-step"><b>3</b>Turn the soil/light controls and observe telemetry.</div>
+        <div class="demo-step"><b>4</b>Publish <code>pump:on</code>, then <code>pump:off</code>.</div>
+        <div class="demo-step"><b>5</b>Switch to <code>mode:auto</code> and observe automatic outputs.</div>
+        <div class="demo-step"><b>6</b>Show the JSON readings and actuator status.</div>
+      </div>
+      <p style="margin-top:1.4rem">Next: calibrate real sensors, connect relay drivers, and add alerts.</p>
+      <details class="notes"><summary>Speaker notes</summary>
+        The outputs are represented by LEDs in Wokwi. A physical pump, lamp, or fan must use an appropriate driver or relay module, not an ESP32 pin directly.
+      </details>
+    </section>
+
+    <nav class="footer" aria-label="Presentation controls">
+      <span>GREENHOUSE GUARDIAN · RUSLAN NAZIROV</span>
+      <div class="controls">
+        <button id="prev" type="button" aria-label="Previous slide">←</button>
+        <span id="counter">1 / 6</span>
+        <button id="next" type="button" aria-label="Next slide">→</button>
+      </div>
+      <span>Use ← → keys</span>
+    </nav>
+  </main>
+  <script>
+    const slides = Array.from(document.querySelectorAll(".slide"));
+    const counter = document.getElementById("counter");
+    const previous = document.getElementById("prev");
+    const next = document.getElementById("next");
+    let activeSlide = 0;
+
+    function showSlide(index) {
+      activeSlide = Math.max(0, Math.min(index, slides.length - 1));
+      slides.forEach((slide, i) => slide.classList.toggle("active", i === activeSlide));
+      counter.textContent = `${activeSlide + 1} / ${slides.length}`;
+      previous.disabled = activeSlide === 0;
+      next.disabled = activeSlide === slides.length - 1;
+    }
+
+    previous.addEventListener("click", () => showSlide(activeSlide - 1));
+    next.addEventListener("click", () => showSlide(activeSlide + 1));
+    document.addEventListener("keydown", event => {
+      if (event.key === "ArrowRight" || event.key === " ") showSlide(activeSlide + 1);
+      if (event.key === "ArrowLeft") showSlide(activeSlide - 1);
+    });
+    showSlide(0);
+  </script>
+</body>
+</html>

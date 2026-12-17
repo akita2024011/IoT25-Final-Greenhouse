@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "author": "Ruslan Nazirov - Greenhouse Guardian",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-esp32-devkit-v1", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-potentiometer", "id": "soil", "top": 120, "left": -180, "attrs": { "value": "60" } },
+    { "type": "wokwi-photoresistor-sensor", "id": "light", "top": -100, "left": 270, "rotate": 90, "attrs": {} },
+    { "type": "wokwi-dht22", "id": "dht", "top": 40, "left": 270, "attrs": { "temperature": "37.5", "humidity": "40" } },
+    { "type": "wokwi-led", "id": "pumpLed", "top": 230, "left": 300, "attrs": { "color": "red" } },
+    { "type": "wokwi-resistor", "id": "pumpResistor", "top": 250, "left": 220, "attrs": { "value": "220" } },
+    { "type": "wokwi-led", "id": "growLed", "top": 300, "left": 300, "attrs": { "color": "yellow" } },
+    { "type": "wokwi-resistor", "id": "growResistor", "top": 320, "left": 220, "attrs": { "value": "220" } },
+    { "type": "wokwi-led", "id": "fanLed", "top": 370, "left": 300, "attrs": { "color": "green" } },
+    { "type": "wokwi-resistor", "id": "fanResistor", "top": 390, "left": 220, "attrs": { "value": "220" } }
+  ],
+  "connections": [
+    [ "soil:VCC", "esp:3V3", "red", [] ],
+    [ "soil:GND", "esp:GND.1", "black", [] ],
+    [ "soil:SIG", "esp:D34", "orange", [] ],
+    [ "light:VCC", "esp:3V3", "red", [] ],
+    [ "light:GND", "esp:GND.1", "black", [] ],
+    [ "light:AO", "esp:D33", "purple", [] ],
+    [ "dht:VCC", "esp:3V3", "red", [ "v0" ] ],
+    [ "dht:GND", "esp:GND.1", "black", [ "v0" ] ],
+    [ "dht:SDA", "esp:D15", "green", [ "v0" ] ],
+    [ "esp:D26", "pumpResistor:1", "red", [] ],
+    [ "pumpResistor:2", "pumpLed:A", "red", [] ],
+    [ "pumpLed:C", "esp:GND.1", "black", [] ],
+    [ "esp:D27", "growResistor:1", "yellow", [] ],
+    [ "growResistor:2", "growLed:A", "yellow", [] ],
+    [ "growLed:C", "esp:GND.1", "black", [] ],
+    [ "esp:D14", "fanResistor:1", "green", [] ],
+    [ "fanResistor:2", "fanLed:A", "green", [] ],
+    [ "fanLed:C", "esp:GND.1", "black", [] ]
+  ],
+  "dependencies": {}
+}
